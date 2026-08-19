@@ -2,189 +2,163 @@
 
 <div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge\&logo=python)
-![LangChain](https://img.shields.io/badge/LangChain-Framework-green?style=for-the-badge)
-![Groq](https://img.shields.io/badge/Groq-LLM-orange?style=for-the-badge)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web_App-red?style=for-the-badge\&logo=streamlit)
-![Pydantic](https://img.shields.io/badge/Pydantic-Validation-blueviolet?style=for-the-badge)
+### 🚀 AI-Powered Resume Analysis & Job Matching
 
-### 🚀 AI-Powered Resume Parser & Job Description Matcher
-
-**Upload a Resume → Extract Structured Information → Compare with Job Description → Get ATS Match Score & Recruiter Insights**
-
----
+**Upload Resume → Extract Information → Compare with Job Description → Get ATS Match Score & Insights**
 
 </div>
 
-# 📌 Overview
+---
 
-Resume Analyzer is an AI-powered web application that automatically extracts structured information from a resume PDF and compares it against a Job Description (JD).
+## 📌 Overview
 
-Instead of manually reading resumes, this application leverages **Large Language Models (LLMs)** through **Groq + LangChain** to identify:
+**Resume Analyzer** is an AI-powered application that analyzes resume PDFs and compares them with a given Job Description (JD).
 
-* Candidate Information
-* Education
-* Experience
-* Skills
-* ATS Match Score
-* Missing Skills
-* Recruiter Summary
-* Strengths & Gaps
+The application uses **Groq LLM + LangChain** to extract structured resume information and generate useful recruitment insights such as:
 
-The project demonstrates practical usage of **Generative AI**, **Structured Output**, **Prompt Engineering**, and **Streamlit**.
+- 👤 Candidate information
+- 🎓 Education
+- 💼 Experience
+- 🛠️ Technical skills
+- 📊 ATS match score
+- ✅ Matched skills
+- ❌ Missing skills
+- 💡 Strengths and gaps
+- 📝 Recruiter summary
+
+The project was built to explore practical applications of **Generative AI, LLMs, structured outputs, prompt engineering, and Streamlit**.
 
 ---
 
-# ✨ Features
+## ✨ Features
 
-## 📄 Resume Parsing
+### 📄 Resume Parsing
 
-* Upload Resume PDF
-* Extract Name
-* Extract Email
-* Extract Phone Number
-* Extract Education
-* Extract Experience
-* Extract Technical Skills
+- Upload a resume in PDF format
+- Extract candidate name
+- Extract email and phone number
+- Extract education
+- Extract experience
+- Extract technical skills
 
----
+### 🤖 AI-Powered Structured Extraction
 
-## 🤖 AI Structured Extraction
+The application uses:
 
-Uses:
+- **Groq LLM**
+- **LangChain**
+- **Pydantic**
+- **Prompt Engineering**
+- Structured AI outputs
 
-* LangChain
-* Groq Llama Model
-* Function Calling
-* Pydantic Models
+Instead of returning unstructured text, the model converts the resume into structured data.
 
-The AI returns structured JSON instead of plain text.
+### 📊 Job Description Matching
 
----
+Compare a resume with a Job Description and generate:
 
-## 📊 Job Description Matching
+- ATS Match Score
+- Matched Skills
+- Missing Skills
+- Strengths
+- Gaps
+- Recruiter Summary
 
-Compare Resume with JD and generate:
+### 📥 Export Results
 
-* ATS Match Score
-* Matched Skills
-* Missing Skills
-* Strengths
-* Gaps
-* Recruiter Summary
+Users can download:
 
----
-
-## 📥 Export Results
-
-Download
-
-* Parsed Resume JSON
-* JD Match Result JSON
+- Parsed Resume JSON
+- Job Description Match JSON
 
 ---
 
-# 🧠 Project Workflow
+## 🧠 How It Works
 
 ```text
-                Resume PDF
-                     │
-                     ▼
-             PyPDFLoader
-                     │
-                     ▼
-            Extract Resume Text
-                     │
-                     ▼
-          LangChain PromptTemplate
-                     │
-                     ▼
-          Groq Llama 3.3 LLM
-                     │
-                     ▼
-     Structured Resume (Pydantic)
-                     │
-          Resume + Job Description
-                     │
-                     ▼
-          AI Resume Matcher
-                     │
-                     ▼
-      JDMatchResult (Structured)
-                     │
-                     ▼
-             Streamlit Dashboard
+Resume PDF
+    │
+    ▼
+PyPDFLoader
+    │
+    ▼
+Resume Text Extraction
+    │
+    ▼
+LangChain Prompt
+    │
+    ▼
+Groq LLM
+    │
+    ▼
+Structured Resume Data
+    │
+    ├───────────────┐
+    │               │
+    ▼               ▼
+Resume         Job Description
+    │               │
+    └───────┬───────┘
+            ▼
+      AI Resume Matcher
+            │
+            ▼
+      ATS Match Analysis
+            │
+            ▼
+    Streamlit Dashboard
 ```
 
 ---
 
-# 🛠 Tech Stack
+## 🛠️ Tech Stack
 
-### Programming Language
-
-* Python
-
-### AI & LLM
-
-* LangChain
-* Groq LLM
-* Prompt Engineering
-
-### PDF Processing
-
-* PyPDF
-* PyPDFLoader
-
-### Data Validation
-
-* Pydantic
-
-### Web Framework
-
-* Streamlit
-
-### Environment Management
-
-* Python Dotenv
+| Category | Technology |
+|---|---|
+| Language | Python |
+| LLM | Groq |
+| AI Framework | LangChain |
+| Data Validation | Pydantic |
+| PDF Processing | PyPDF / PyPDFLoader |
+| Web Framework | Streamlit |
+| Environment | Python Dotenv |
 
 ---
 
-# 📂 Project Structure
+## 📂 Project Structure
 
 ```text
 Resume-Analyzer/
 │
-├── .venv/
-├── .env
-├── requirements.txt
+├── images/
+│   ├── frontend_web.png
+│   └── code_web.png
 │
-├── models.py
-├── prompts.py
-├── parser.py
-├── matcher.py
 ├── main.py
-│
-├── resume.pdf
-├── jd.txt
-│
-└── README.md
+├── matcher.py
+├── models.py
+├── parser.py
+├── prompts.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+└── .gitignore
 ```
+
+> 🔐 API keys and local files are intentionally excluded from the repository.
 
 ---
 
-# ⚙ Installation
+# ⚙️ Installation
 
-## Clone Repository
+## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Ronit049/Resume-Analyzer.git
-
+git clone https://github.com/singhashishh/Resume-Analyzer.git
 cd Resume-Analyzer
 ```
 
----
-
-## Create Virtual Environment
+## 2. Create a Virtual Environment
 
 ### Windows
 
@@ -192,25 +166,27 @@ cd Resume-Analyzer
 python -m venv .venv
 ```
 
-Activate
+Activate it:
 
 ```bash
 .venv\Scripts\activate
 ```
 
----
-
 ### Linux / macOS
 
 ```bash
 python3 -m venv .venv
+```
 
+Activate it:
+
+```bash
 source .venv/bin/activate
 ```
 
 ---
 
-## Install Dependencies
+## 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -220,99 +196,94 @@ pip install -r requirements.txt
 
 # 🔑 Environment Variables
 
-Create a file named
-
-```text
-.env
-```
-
-Add your Groq API Key
+Create a `.env` file in the project root:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
+⚠️ **Never commit your `.env` file or expose your API key publicly.**
+
 ---
 
-# ▶ Running the Project
+# ▶️ Run the Application
 
-Run Streamlit
+Start the Streamlit application:
 
 ```bash
 streamlit run main.py
 ```
 
-or
+Alternatively:
 
 ```bash
 python -m streamlit run main.py
 ```
 
+The application will open in your browser.
+
 ---
 
-# 📖 How It Works
+# 📖 Application Workflow
 
-## Step 1
+### Step 1 — Upload Resume
 
-Upload Resume PDF
-
-↓
-
-## Step 2
-
-PDF is converted into plain text
+Upload your resume PDF through the Streamlit interface.
 
 ↓
 
-## Step 3
+### Step 2 — Extract Resume
 
-Prompt is generated using LangChain
-
-↓
-
-## Step 4
-
-Groq LLM extracts structured information
+The PDF is processed and converted into text.
 
 ↓
 
-## Step 5
+### Step 3 — AI Analysis
 
-Resume object is created using Pydantic
-
-↓
-
-## Step 6
-
-User pastes Job Description
+LangChain sends the extracted content to the Groq LLM.
 
 ↓
 
-## Step 7
+### Step 4 — Structured Resume
 
-LLM compares Resume & JD
-
-↓
-
-## Step 8
-
-Generate
-
-* Match Score
-* Missing Skills
-* Recruiter Summary
+The model extracts structured information using Pydantic models.
 
 ↓
 
-## Step 9
+### Step 5 — Add Job Description
 
-Display results in Streamlit
+Paste the Job Description you want to compare against.
+
+↓
+
+### Step 6 — Resume Matching
+
+The AI compares the resume with the JD.
+
+↓
+
+### Step 7 — Generate Insights
+
+The application generates:
+
+- Match Score
+- Matched Skills
+- Missing Skills
+- Strengths
+- Gaps
+- Recruiter Summary
+
+↓
+
+### Step 8 — Export Results
+
+Download the generated analysis as JSON.
 
 ---
 
 # 📊 Example Output
 
-## Parsed Resume
+### Parsed Resume
 
 ```json
 {
@@ -327,9 +298,7 @@ Display results in Streamlit
 }
 ```
 
----
-
-## JD Match Result
+### JD Match Result
 
 ```json
 {
@@ -350,169 +319,83 @@ Display results in Streamlit
 
 # 📸 Application Preview
 
-```text
-📄 Upload Resume
-
-⬇
-
-🤖 Parse Resume
-
-⬇
-
-📋 View Structured Resume
-
-⬇
-
-📝 Paste Job Description
-
-⬇
-
-📊 Generate Match Score
-
-⬇
-
-📥 Download JSON Report
-```
-
----
-# 📸 Application Preview
-
-## 🌐 Frontend Interface
+## 🌐 Frontend
 
 <p align="center">
   <img src="images/frontend_web.png" alt="Resume Analyzer Frontend" width="900">
 </p>
 
----
-
-## 💻 Code Overview
+## 💻 Project
 
 <p align="center">
   <img src="images/code_web.png" alt="Resume Analyzer Code" width="900">
 </p>
 
 ---
----
-# 🎯 Learning Outcomes
 
-This project demonstrates:
+# 🎯 What I Learned
 
-* Prompt Engineering
-* Structured Output
-* Function Calling
-* LangChain Chains
-* Groq Integration
-* Resume Parsing
-* ATS Resume Matching
-* Streamlit Development
-* Pydantic Models
-* Environment Variables
-* PDF Processing
-* AI Application Development
+Through this project, I explored and implemented:
+
+- Generative AI application development
+- Prompt Engineering
+- LangChain
+- Groq API integration
+- Structured LLM outputs
+- Pydantic models
+- PDF text extraction
+- Resume parsing
+- ATS-style resume matching
+- Streamlit application development
+- Environment variable management
+- JSON data processing
 
 ---
 
 # 🚀 Future Improvements
 
-* Support DOCX resumes
-* OCR for scanned PDFs
-* Multi-resume ranking
-* Resume improvement suggestions
-* Skill gap visualization
-* ATS compatibility analysis
-* Company-specific scoring
-* Cover Letter Generator
-* Interview Question Generator
-* LinkedIn Profile Analysis
+Some features I plan to explore:
+
+- [ ] DOCX resume support
+- [ ] OCR for scanned resumes
+- [ ] Resume improvement suggestions
+- [ ] Skill-gap visualization
+- [ ] More detailed ATS analysis
+- [ ] Multiple resume comparison
+- [ ] Cover Letter Generator
+- [ ] Interview Question Generator
+- [ ] LinkedIn Profile Analysis
+- [ ] Job recommendation system
 
 ---
 
 # 🤝 Contributing
 
-Contributions are welcome!
+Contributions and suggestions are welcome.
 
 1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push your branch
-5. Open a Pull Request
+2. Create a new branch
+3. Make your changes
+4. Commit your changes
+5. Push the branch
+6. Open a Pull Request
 
 ---
+
+# ⭐ If You Like This Project
+
+If you find **Resume Analyzer** useful or interesting, consider giving the repository a ⭐.
+
+It helps the project get more visibility and motivates further development.
 
 ---
 
 <div align="center">
 
-# ⭐ Support the Project
+### Built with Python, LangChain, Groq & Streamlit
 
-If you found this project useful, informative, or inspiring, please consider giving it a ⭐ on GitHub.
+**Made by Ashish Singh**
 
-Your support helps improve the project, motivates future development, and makes it easier for others to discover it.
-
-<a href="https://github.com/Ronit049/-WhisperWall">
-  <img src="https://img.shields.io/github/stars/Ronit049/-WhisperWall?style=for-the-badge&logo=github&color=yellow" alt="GitHub Stars"/>
-</a>
-
-<br><br>
-
-# 👨‍💻 Author
-
-### **Ronit Raj**
-
-<p>
-Passionate Computer Science Student focused on building practical AI-powered applications,
-modern web experiences, and open-source projects.
-</p>
-
-<p>
-<a href="https://github.com/Ronit049">
-<img src="https://img.shields.io/badge/GitHub-Ronit049-181717?style=for-the-badge&logo=github">
-</a>
-
-<a href="https://www.linkedin.com/in/YOUR-LINKEDIN">
-<img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin">
-</a>
-
-<a href="mailto:YOUR_EMAIL">
-<img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail">
-</a>
-
-</p>
-
----
-
-# 🌟 Show Your Support
-
-If this repository helped you:
-
-⭐ Star the repository
-
-🍴 Fork it
-
-🐛 Report bugs
-
-💡 Suggest new features
-
-🤝 Contribute to make it even better
-
-Every contribution—big or small—is greatly appreciated.
-
----
-
-# 💙 Thank You
-
-Thank you for visiting this repository!
-
-I truly appreciate your time and interest in this project. I hope it helps you learn something new or solve a real problem.
-
-If you have ideas, feedback, or would like to collaborate on future projects, feel free to reach out. Contributions, discussions, and suggestions are always welcome.
-
-**Happy Coding! 🚀**
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=7C3AED&center=true&vCenter=true&width=500&lines=Thanks+for+Visiting!;Happy+Coding!;Keep+Building+Amazing+Things!;See+You+Again!+👋" />
-
-<br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,100:111827&height=160&section=footer"/>
+⭐ Keep Building • Keep Learning • Keep Improving
 
 </div>
